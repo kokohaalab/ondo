@@ -1,0 +1,43 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kokohaalab.github.io/ondo/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kokohaalab.github.io/ondo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokohaalab.github.io/ondo/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kokohaalab.github.io/ondo/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kokohaalab.github.io/ondo/pt/"/>
+  </url>
+  <url>
+    <loc>https://kokohaalab.github.io/ondo/en/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kokohaalab.github.io/ondo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokohaalab.github.io/ondo/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kokohaalab.github.io/ondo/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kokohaalab.github.io/ondo/pt/"/>
+  </url>
+  <url>
+    <loc>https://kokohaalab.github.io/ondo/es/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kokohaalab.github.io/ondo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokohaalab.github.io/ondo/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kokohaalab.github.io/ondo/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kokohaalab.github.io/ondo/pt/"/>
+  </url>
+  <url>
+    <loc>https://kokohaalab.github.io/ondo/pt/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kokohaalab.github.io/ondo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kokohaalab.github.io/ondo/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kokohaalab.github.io/ondo/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kokohaalab.github.io/ondo/pt/"/>
+  </url>
+  <url>
+    <loc>https://kokohaalab.github.io/ondo/2026/12/14/ondo-conversation-cards.html</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+</urlset>
