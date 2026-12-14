@@ -9,7 +9,7 @@ image: /assets/img/ondo-preview.png
 
 ![온도 카드 표지와 5°·20°·36.5° 카드 한 장씩]({{ site.baseurl }}/assets/img/ondo-preview.png)
 
-**[인쇄용 PDF (A4 12쪽)]({{ site.baseurl }}/assets/files/ondo-print-2026-12.pdf)** · [처음 받는 사람용 한 장 설명서]({{ site.baseurl }}/assets/files/ondo-guide-a4.pdf)
+**[인쇄용 PDF (A4 7장 · 14쪽, 한 장 설명서 포함)]({{ site.baseurl }}/assets/files/ondo-print-2026-12.pdf)** · [처음 받는 사람용 한 장 설명서]({{ site.baseurl }}/assets/files/ondo-guide-a4.pdf)
 
 ---
 
