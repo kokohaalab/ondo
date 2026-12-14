@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "온도(ONDO) · 36.5도의 질문"
-description: "교회 소모임을 위한 대화카드 54장. 신앙 질문마다 신앙 없이 답할 수 있는 질문을 함께 붙였다. 무료 PDF."
+description: "교회 소모임을 위한 대화카드 54장. 신앙 질문마다 신앙 없이 답할 수 있는 질문을 함께 붙였다. PDF로 받아 인쇄해 쓸 수 있다."
 date: 2026-12-14
 tags: [대화카드, 소모임, 셀모임, 무료배포]
 image: /assets/img/ondo-preview.png
@@ -9,7 +9,7 @@ image: /assets/img/ondo-preview.png
 
 ![온도 카드 표지와 5°·20°·36.5° 카드 한 장씩]({{ site.baseurl }}/assets/img/ondo-preview.png)
 
-**[인쇄용 PDF (A4 12쪽, 무료)]({{ site.baseurl }}/assets/files/ondo-print-2026-12.pdf)** · [처음 받는 사람용 한 장 설명서]({{ site.baseurl }}/assets/files/ondo-guide-a4.pdf)
+**[인쇄용 PDF (A4 12쪽)]({{ site.baseurl }}/assets/files/ondo-print-2026-12.pdf)** · [처음 받는 사람용 한 장 설명서]({{ site.baseurl }}/assets/files/ondo-guide-a4.pdf)
 
 ---
 
@@ -63,7 +63,7 @@ image: /assets/img/ondo-preview.png
 - 외모 이야기가 나올 수 있는 칭찬 카드는 뺐다.
 - 색을 구분하기 어려운 사람도 더미를 나눌 수 있게 뒷면에 온도 숫자를 크게 넣었다.
 
-그렇게 정리한 것이 온도(ONDO)다. 무료로 나눈다.
+그렇게 정리한 것이 온도(ONDO)다. 필요한 모임 어디든 쓰이도록 나눈다.
 
 ## 구성
 
@@ -119,7 +119,7 @@ image: /assets/img/ondo-preview.png
 
 ## 라이선스
 
-- 무료. 판매 금지.
+- 누구나 받아 쓸 수 있다. 판매는 금지.
 - CC BY-NC-SA 4.0: 출처 표시, 비영리, 같은 조건이라면 수정·번역해 나눠도 된다. [전문](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko)
 
 ## 덧붙여
