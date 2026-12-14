@@ -126,4 +126,4 @@ image: /assets/img/ondo-preview.png
 
 문구 정리와 카드 배경 작업에는 AI 도구(Claude, Gemini)의 도움을 받았다.
 
-써 보고 막힌 질문이나 더 나은 질문이 있으면 알려 주면 좋겠다. 다음 판에 반영하려 한다.
+써 보고 막힌 질문이나 더 나은 질문이 있으면 [여기](https://forms.gle/FiweWwdJk77Lrd2m8)로 알려 주면 좋겠다. 이름 없이 남길 수 있다. 다음 판에 반영하려 한다.
