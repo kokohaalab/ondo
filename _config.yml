@@ -6,3 +6,4 @@ baseurl: "/ondo"
 permalink: /:year/:month/:day/:title:output_ext
 markdown: kramdown
 exclude: [README.md, LICENSE]
+timezone: Asia/Seoul
