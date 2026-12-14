@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>온도(ONDO) · 폰으로 하기</title>
-<meta name="claude:search" content="온도(ONDO) 대화카드를 인쇄 없이 폰 한 대로 하는 웹 버전. 폰을 가운데 두고 탭해서 한 장씩 뽑고, 한 바퀴 돌면 5°에서 20°, 36.5°로 온도가 올라갑니다. 수채화 카드, 따뜻한 카드 뒤집기 애니메이션, 잔잔한 배경음악. 소모임 대화카드, 아이스브레이킹 질문 카드.">
+<meta name="claude:search" content="온도(ONDO) 대화카드를 인쇄 없이 폰 한 대로 하는 웹 버전. 한국어, 영어(WARM UP), 스페인어·포르투갈어(CALOR HUMANO). 폰을 가운데 두고 탭해서 한 장씩 뽑고, 한 바퀴 돌면 5°에서 20°, 36.5°로 온도가 올라갑니다. 수채화 카드, 따뜻한 카드 뒤집기 애니메이션, 잔잔한 배경음악.">
 <meta name="description" content="온도(ONDO) 대화카드, 인쇄 없이 폰 한 대로. 가운데 두고 돌아가며 한 장씩.">
 <meta name="theme-color" content="#eef4f8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,7 +81,7 @@ main{display:grid;place-items:center;padding:6px 16px;perspective:1600px}
 .write::placeholder{color:#b9b2ac;font-weight:500;font-size:4.4cqw}
 
 .cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10cqw;background:radial-gradient(circle at 0 0,rgba(134,178,203,.3),transparent 40%),radial-gradient(circle at 100% 0,rgba(240,154,166,.26),transparent 40%),radial-gradient(circle at 50% 112%,rgba(224,122,82,.26),transparent 48%) var(--paper)}
-.cover .logo{font-family:var(--s);font-weight:700;font-size:15cqw;letter-spacing:.16em;margin-left:.16em;color:#2a2a2a;line-height:1}
+.cover .logo{white-space:nowrap;font-family:var(--s);font-weight:700;font-size:15cqw;letter-spacing:.16em;margin-left:.16em;color:#2a2a2a;line-height:1}
 .cover .t{font-family:var(--s);font-size:6cqw;color:#bf5d38;margin:4cqw 0 1.5cqw}
 .cover .s{font-size:4cqw;color:#777;margin:0}
 .cover .lic{position:absolute;bottom:6cqw;left:0;right:0;font-size:2.9cqw;color:#aaa}
@@ -121,6 +121,8 @@ footer{padding:2px 16px 16px;display:grid;gap:12px;justify-items:center}
 .sheet .x{color:var(--sub);text-align:center}
 .sheet .temps{display:flex;gap:8px;padding:6px 6px 10px}
 .sheet .temps button{flex:1;text-align:center;font-family:var(--s);font-weight:700;font-size:20px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.langs{display:flex;gap:6px;padding:8px 10px 4px;flex-wrap:wrap}.langs a{flex:1;min-height:44px;display:grid;place-items:center;border-radius:12px;font-size:15px;color:var(--ink);text-decoration:none;background:color-mix(in srgb,var(--ink) 6%,transparent)}.langs a.on{background:var(--c);color:#fff}
+.cover.wide .logo{font-size:11.5cqw;letter-spacing:.08em;margin-left:.08em;white-space:nowrap}.cover .ser{font-size:3.4cqw;color:#999;margin:7cqw 0 0;letter-spacing:.04em}
 .rules{padding:6px 16px 8px;font-size:16px;line-height:1.7;color:var(--ink)}
 .rules p{margin:0 0 8px}
 .rules b{display:block;font-size:13px;color:var(--sub);margin-bottom:6px;font-weight:600}
@@ -138,85 +140,29 @@ footer{padding:2px 16px 16px;display:grid;gap:12px;justify-items:center}
 <main><div id="table"><div class="slot" id="slot"></div></div></main>
 <footer id="ctl"></footer>
 <div class="sheet" id="sheet"><div>
-  <div class="temps"><button data-go="5">5°</button><button data-go="20">20°</button><button data-go="36">36.5°</button></div>
-  <div class="rules"><b>우리의 약속</b>
-  <p>패스는 언제든 괜찮아요. 이유는 묻지 않아요.</p>
-  <p>↳ 표시가 있으면 위아래 중 편한 질문으로. 누구나 골라도 돼요.</p>
-  <p>여기서 들은 이야기는 여기에 두고 가요. 누가 위험할 때만 빼고요.</p>
-  <p>조언보다, 끝까지 들어 주는 게 더 큰 힘이 돼요.</p></div>
+  <div class="temps" id="temps"></div>
+  <div class="rules"><b>우리의 약속</b><p>패스는 언제든 괜찮아요. 이유는 묻지 않아요.</p><p>↳ 표시가 있으면 위아래 중 편한 질문으로. 누구나 골라도 돼요.</p><p>여기서 들은 이야기는 여기에 두고 가요. 누가 위험할 때만 빼고요.</p><p>조언보다, 끝까지 들어 주는 게 더 큰 힘이 돼요.</p></div>
   <button data-m="flip">맞은편에서 보게 카드 뒤집기</button>
   <button data-m="end">마무리로 가기</button>
   <button data-m="reset">처음부터 다시</button>
+  <div class="langs"><a href="../play/" class="on" hreflang="ko">한국어</a><a href="../en/play/" class="" hreflang="en">English</a><a href="../es/play/" class="" hreflang="es">Español</a><a href="../pt/play/" class="" hreflang="pt-BR">Português</a></div>
   <button data-m="x" class="x">닫기</button>
 </div></div>
 <script>
 {
-const T={
- '5':{l:'5°',v:5,cap:['얼음 동동 아이스 아메리카노처럼','가볍고 기분 좋게'],img:'img/f5.jpg',back:'img/b5.webp',next:'20'},
- '20':{l:'20°',v:20,cap:['벚꽃 날리는 봄날 오후처럼','조금씩 마음이 풀리게'],img:'img/f20.jpg',back:'img/b20.webp',next:'36'},
- '36':{l:'36.5°',v:36.5,cap:['손을 잡으면 전해지는','딱 그만큼의 온도로'],img:'img/f36.jpg',back:'img/b36.webp',next:'end'}
-};
-const Q={
-'5':[
-['요즘 제일 많이 듣는 노래 한 곡, 왜 자꾸 들어?'],
-['최근에 산 것 중 “이건 진짜 잘 샀다” 싶은 건?'],
-['지금 휴대폰 배경화면은 뭐고, 왜 그거야?'],
-['최근에 본 제일 웃긴 영상이나 짤은?','(폰 꺼내서 보여줘도 OK)'],
-['나를 음식으로 표현하면? 이유도!'],
-['내일 하루가 통째로 비면, 아침 눈 떠서부터 뭐 할 거야?'],
-['요즘 빠져 있는 거 있어?','(드라마·게임·운동 뭐든)'],
-['어릴 때 꿈은 뭐였어? 지금이랑 얼마나 닮았어?'],
-['남들이 들으면 “진짜?” 하는 내 습관이나 경험 하나는?','(예: 양말 짝 안 맞춰 신기)'],
-['하루 동안 아무 직업이나 체험할 수 있다면 뭐 해볼래?'],
-['오늘 메뉴 결정권이 나한테 있다면, 이 사람들이랑 뭐 먹으러 갈래?'],
-['집에 가는 길에 주로 뭐 해?','(음악, 통화, 멍 때리기…)'],
-['최근 일주일 중 제일 좋았던 장면 하나는?'],
-['연예인이든 캐릭터든, 하루 바꿔 살아보고 싶은 사람은?'],
-['요즘 나를 웃게 하는 사람이나 존재는?','(반려동물도 OK)']],
-'20':[
-['이 모임에 오게 된 계기는?','(처음 왔다면: 오늘 오기 전 기분은 어땠어?)'],
-['요즘 나를 지치게 하는 것 하나, 힘 나게 하는 것 하나는?'],
-['누군가에게 들은 말 중 오래 남아 있는 한마디는?'],
-['요즘 내 하루는 10점 만점에 몇 점? 1점만 올리려면 뭐가 있으면 돼?'],
-['가사가 유독 마음에 남아 있는 노래 한 곡과 그 이유는?','(찬양이어도, 아니어도)'],
-['고마웠는데 아직 말 못 한 사람이 있어? 어떤 순간이었어?'],
-['1년 전 오늘 나는 뭐 하고 있었을까?','(폰으로 확인해도 OK, 화면은 혼자만)'],
-['어릴 적 하면 떠오르는 냄새나 장소 하나는?'],
-['하루 중 나만의 작은 루틴이 있어? 언제부터 생겼어?'],
-['요즘 “나 좀 잘했다” 싶은 일 하나는? 작은 것도 OK'],
-['최근에 “아, 이 맛에 산다” 싶었던 순간은?'],
-['처음 보는 사람들은 나를 어떤 사람으로 볼 것 같아? 실제로는?'],
-['최근에 작게라도 용기 냈던 일 하나는?'],
-['지금 내 하루에서 딱 하나만 바꿀 수 있다면?'],
-['이 모임에서 계속됐으면 하는 것 하나는?','(처음 왔다면: 오늘 와서 좋았던 점)']],
-'36':[
-['요즘 하나님과 나 사이를 날씨로 표현하면?','','요즘 내 마음을 날씨로 표현하면?'],
-['요즘 제일 감사한 것 하나, 아직 놓지 못한 것 하나는?'],
-['인생에서 제일 흔들렸던 시기, 그때 나를 붙잡아 준 건 뭐였어?','(아직 없으면: 요즘 나를 제일 흔드는 것은?)'],
-['하나님께 딱 하나 물어볼 수 있다면?','','누구에게든 답을 들을 수 있다면, 뭘 묻고 싶어?'],
-['하나님이 일하고 계신다고 느꼈던 순간 하나는?','','“이건 우연이 아닌 것 같다” 싶었던 순간 하나는?'],
-['요즘 기도하는 것 하나, 또는 기도가 잘 안 되는 이유는?','','요즘 마음속으로 제일 바라는 것 하나는?'],
-['누군가 덕분에 버틸 수 있었던 시기가 있어? 그 사람은 어떤 사람이야?'],
-['하나님이 지금 나를 보면 어떤 표정일 것 같아?','','10년 뒤의 내가 지금의 나를 보면 어떤 표정일까?'],
-['찬양 가사나 기도할 때 하는 말 중에, 아직 진심으로는 못 하겠는 말이 있어?','(예: “다 맡깁니다”)','남들이 자주 하는 말 중에, 나는 아직 못 믿겠는 말은?','(예: “다 잘될 거야”)'],
-['돈 주고도 못 바꾸는 것 세 가지는? 사람 말고! 순서도 매겨줘'],
-['1년 뒤 오늘, 이 자리에서 무슨 말을 하고 있으면 좋겠어?'],
-['요즘 나한테 제일 필요한 말 한마디는? 누구 목소리로 듣고 싶어?','(여기 사람이 아니어도 돼)']]
-};
-const DIA={
-'5':[
-['대신 답하기','내가 제일 좋아하는 간식은?','오른쪽 사람이 먼저 맞혀 봐요. 정답은 내가 알려 줄게요.'],
-['한 단어로','요즘 내 기분을 한 단어로?','딱 한 단어만. 궁금하면 누구든 “왜?” 하고 물어봐 주세요.'],
-['기억 릴레이','오른쪽 사람이 오늘 한 대답 중 기억에 남는 것 하나는?','한 바퀴 돌아가며 모두. (아직 들은 게 없으면: 오른쪽 사람에게 궁금한 것 하나)']],
-'20':[
-['대신 답하기','쉬는 날 내가 제일 많이 하는 일은?','오른쪽 사람이 먼저 맞혀 봐요. 정답은 내가 알려 줄게요.'],
-['모두 한 문장','지금까지 이 시간을 한 문장으로 표현하면?','모두 한 문장씩, 돌아가며.']]
-};
-
+const L={"html": "ko", "title": "온도(ONDO) · 폰으로 하기", "desc": "온도(ONDO) 대화카드, 인쇄 없이 폰 한 대로. 가운데 두고 돌아가며 한 장씩.", "logo": "ONDO", "sub": "36.5도의 질문", "tag": "대화의 온도를 1도씩", "lic": "나눔 · 판매 금지 · CC BY-NC-SA 4.0", "series": "", "ask": "몇 명이서 해요?", "ppl": "{n}명", "draw": "뽑기", "swap": "다른 카드", "next": "다음 사람", "again": "한 바퀴 더", "up": "{l}로 올리기", "toEnd": "마무리로", "toNext": "{l}로", "lap": "한 바퀴 돌았어요", "warmer": "조금 더 따뜻하게", "only": "이제부터는 뽑은 사람만 답해요", "foot36": "뽑은 사람만 답해요", "empty": "{l} 카드를 다 뽑았어요", "home": "처음으로", "more": "한 장 더", "music": "배경음악 켜고 끄기", "menu": "메뉴", "card": "카드", "rulesT": "우리의 약속", "rules": ["패스는 언제든 괜찮아요. 이유는 묻지 않아요.", "↳ 표시가 있으면 위아래 중 편한 질문으로. 누구나 골라도 돼요.", "여기서 들은 이야기는 여기에 두고 가요. 누가 위험할 때만 빼고요.", "조언보다, 끝까지 들어 주는 게 더 큰 힘이 돼요."], "flip": "맞은편에서 보게 카드 뒤집기", "mEnd": "마무리로 가기", "reset": "처음부터 다시", "close": "닫기", "cH": "함께해 줘서 고마워요", "c1": ["각자 한 가지씩", "요즘 응원이나 기도가 필요한 일은?"], "c2": ["오른쪽 사람에게 응원 한마디", "원하면 기도로. 패스도 괜찮아요."], "c3": "오늘 이 자리의 온도를,<br>집에 가는 길까지 들고 가요.", "cap": {"5": ["얼음 동동 아이스 아메리카노처럼", "가볍고 기분 좋게"], "20": ["벚꽃 날리는 봄날 오후처럼", "조금씩 마음이 풀리게"], "36": ["손을 잡으면 전해지는", "딱 그만큼의 온도로"]}, "unit": "°", "dec": ".", "backs": "ko", "Q": {"5": [["요즘 제일 많이 듣는 노래 한 곡, 왜 자꾸 들어?"], ["최근에 산 것 중 “이건 진짜 잘 샀다” 싶은 건?"], ["지금 휴대폰 배경화면은 뭐고, 왜 그거야?"], ["최근에 본 제일 웃긴 영상이나 짤은?", "(폰 꺼내서 보여줘도 OK)"], ["나를 음식으로 표현하면? 이유도!"], ["내일 하루가 통째로 비면, 아침 눈 떠서부터 뭐 할 거야?"], ["요즘 빠져 있는 거 있어?", "(드라마·게임·운동 뭐든)"], ["어릴 때 꿈은 뭐였어? 지금이랑 얼마나 닮았어?"], ["남들이 들으면 “진짜?” 하는 내 습관이나 경험 하나는?", "(예: 양말 짝 안 맞춰 신기)"], ["하루 동안 아무 직업이나 체험할 수 있다면 뭐 해볼래?"], ["오늘 메뉴 결정권이 나한테 있다면, 이 사람들이랑 뭐 먹으러 갈래?"], ["집에 가는 길에 주로 뭐 해?", "(음악, 통화, 멍 때리기…)"], ["최근 일주일 중 제일 좋았던 장면 하나는?"], ["연예인이든 캐릭터든, 하루 바꿔 살아보고 싶은 사람은?"], ["요즘 나를 웃게 하는 사람이나 존재는?", "(반려동물도 OK)"]], "20": [["이 모임에 오게 된 계기는?", "(처음 왔다면: 오늘 오기 전 기분은 어땠어?)"], ["요즘 나를 지치게 하는 것 하나, 힘 나게 하는 것 하나는?"], ["누군가에게 들은 말 중 오래 남아 있는 한마디는?"], ["요즘 내 하루는 10점 만점에 몇 점? 1점만 올리려면 뭐가 있으면 돼?"], ["가사가 유독 마음에 남아 있는 노래 한 곡과 그 이유는?", "(찬양이어도, 아니어도)"], ["고마웠는데 아직 말 못 한 사람이 있어? 어떤 순간이었어?"], ["1년 전 오늘 나는 뭐 하고 있었을까?", "(폰으로 확인해도 OK, 화면은 혼자만)"], ["어릴 적 하면 떠오르는 냄새나 장소 하나는?"], ["하루 중 나만의 작은 루틴이 있어? 언제부터 생겼어?"], ["요즘 “나 좀 잘했다” 싶은 일 하나는? 작은 것도 OK"], ["최근에 “아, 이 맛에 산다” 싶었던 순간은?"], ["처음 보는 사람들은 나를 어떤 사람으로 볼 것 같아? 실제로는?"], ["최근에 작게라도 용기 냈던 일 하나는?"], ["지금 내 하루에서 딱 하나만 바꿀 수 있다면?"], ["이 모임에서 계속됐으면 하는 것 하나는?", "(처음 왔다면: 오늘 와서 좋았던 점)"]], "36": [["요즘 하나님과 나 사이를 날씨로 표현하면?", "", "요즘 내 마음을 날씨로 표현하면?"], ["요즘 제일 감사한 것 하나, 아직 놓지 못한 것 하나는?"], ["인생에서 제일 흔들렸던 시기, 그때 나를 붙잡아 준 건 뭐였어?", "(아직 없으면: 요즘 나를 제일 흔드는 것은?)"], ["하나님께 딱 하나 물어볼 수 있다면?", "", "누구에게든 답을 들을 수 있다면, 뭘 묻고 싶어?"], ["하나님이 일하고 계신다고 느꼈던 순간 하나는?", "", "“이건 우연이 아닌 것 같다” 싶었던 순간 하나는?"], ["요즘 기도하는 것 하나, 또는 기도가 잘 안 되는 이유는?", "", "요즘 마음속으로 제일 바라는 것 하나는?"], ["누군가 덕분에 버틸 수 있었던 시기가 있어? 그 사람은 어떤 사람이야?"], ["하나님이 지금 나를 보면 어떤 표정일 것 같아?", "", "10년 뒤의 내가 지금의 나를 보면 어떤 표정일까?"], ["찬양 가사나 기도할 때 하는 말 중에, 아직 진심으로는 못 하겠는 말이 있어?", "(예: “다 맡깁니다”)", "남들이 자주 하는 말 중에, 나는 아직 못 믿겠는 말은?", "(예: “다 잘될 거야”)"], ["돈 주고도 못 바꾸는 것 세 가지는? 사람 말고! 순서도 매겨줘"], ["1년 뒤 오늘, 이 자리에서 무슨 말을 하고 있으면 좋겠어?"], ["요즘 나한테 제일 필요한 말 한마디는? 누구 목소리로 듣고 싶어?", "(여기 사람이 아니어도 돼)"]]}, "D": {"5": [["대신 답하기", "내가 제일 좋아하는 간식은?", "오른쪽 사람이 먼저 맞혀 봐요. 정답은 내가 알려 줄게요."], ["한 단어로", "요즘 내 기분을 한 단어로?", "딱 한 단어만. 궁금하면 누구든 “왜?” 하고 물어봐 주세요."], ["기억 릴레이", "오른쪽 사람이 오늘 한 대답 중 기억에 남는 것 하나는?", "한 바퀴 돌아가며 모두. (아직 들은 게 없으면: 오른쪽 사람에게 궁금한 것 하나)"]], "20": [["대신 답하기", "쉬는 날 내가 제일 많이 하는 일은?", "오른쪽 사람이 먼저 맞혀 봐요. 정답은 내가 알려 줄게요."], ["모두 한 문장", "지금까지 이 시간을 한 문장으로 표현하면?", "모두 한 문장씩, 돌아가며."]]}},IMG='img/';
+let F=false;try{const u=localStorage.getItem('ondo-unit');F=L.html==='en'&&(u?u==='F':navigator.language==='en-US')}catch(e){}
+const fmt=v=>(Number.isInteger(v)?String(v):v.toFixed(1)).replace('.',L.dec);
+const T={};
+const setT=()=>{const V=F?{'5':41,'20':68,'36':98.6}:{'5':5,'20':20,'36':36.5},u=F?'°F':L.unit,bk=F?'us':L.backs;
+ for(const[k,n]of[['5','20'],['20','36'],['36','end']])T[k]={v:V[k],l:fmt(V[k])+u,cap:L.cap[k],img:IMG+'f'+k+'.jpg',back:IMG+(bk==='ko'?'b'+k+'.webp':'b'+k+'-'+bk+'.webp'),next:n};
+ T.u=u;T.sub=F?L.sub.replace('36.5°C','98.6°F'):L.sub};
+setT();
+const Q=L.Q,DIA=L.D;
 const pool=t=>[...Q[t].map((x,i)=>({k:'q',n:String(i+1).padStart(2,'0'),q:x[0],s:x[1]||'',a:x[2]||'',as:x[3]||''})),...(DIA[t]||[]).map(x=>({k:'d',d:x[0],q:x[1],h:x[2]}))];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='ondo-play-v3';
+const KEY='ondo-play-v3-'+L.html;
 const fresh=p=>({v:3,screen:'cover',people:p||0,t:'5',decks:{'5':shuffle(pool('5')),'20':shuffle(pool('20')),'36':shuffle(pool('36'))},cur:null,swapped:false,turn:0,lap:false,note:''});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||S.v!==3)S=fresh();
@@ -338,22 +284,22 @@ function tick(now){
 if(!RM){for(let i=0;i<10;i++)P.push(Object.assign(spawn('5',true),{o:1}));requestAnimationFrame(tick)}
 
 /* ── 카드 ── */
-const backHTML=t=>`<div class="face back"><img src="${T[t].back}" alt="${T[t].l} 카드"><p>${esc(T[t].cap[0])}<b>${esc(T[t].cap[1])}</b></p></div>`;
+const backHTML=t=>`<div class="face back"><img src="${T[t].back}" alt="${T[t].l} ${L.card}"><p>${esc(T[t].cap[0])}<b>${esc(T[t].cap[1])}</b></p></div>`;
 const frontHTML=(c,t)=>{
   const top=`<div class="top"><span>${T[t].l}</span><span>${c.k==='q'?c.n:''}</span></div>`;
-  const foot=`<div class="foot">${t==='36'?'뽑은 사람만 답해요':''}</div>`;
+  const foot=`<div class="foot">${t==='36'?esc(L.foot36):''}</div>`;
   let mid='';
   if(c.k==='q')mid=`<p class="q${c.q.length>30?' long':''}">${esc(c.q)}</p>${c.s?`<p class="sm">${esc(c.s)}</p>`:''}${c.a?`<div class="hr"></div><p class="alt">↳ ${esc(c.a)}</p>${c.as?`<p class="sm">${esc(c.as)}</p>`:''}`:''}`;
   else if(c.k==='d')mid=`<span class="dia">◆ ${esc(c.d)}</span><p class="q${c.q.length>30?' long':''}">${esc(c.q)}</p><div class="hr"></div><p class="how">${esc(c.h)}</p>`;
   else mid=`<p class="q">직접 쓰는 질문</p><p class="sm">여기 있는 누구나 편하게 답할 수 있는 질문으로</p><textarea class="write" id="write" rows="3" maxlength="80" placeholder="적어도 되고, 말로 해도 돼요">${esc(S.note||'')}</textarea>`;
   return `<div class="face front" style="background-image:url(${T[t].img})">${top}<div class="mid">${mid}</div>${foot}</div>`;
 };
-const COVER=`<div class="face cover"><div class="logo">ONDO</div><p class="t">36.5도의 질문</p><p class="s">대화의 온도를 1도씩</p><p class="lic">나눔 · 판매 금지 · CC BY-NC-SA 4.0</p></div>`;
-const CLOSE=`<div class="face closing"><h2>함께해 줘서 고마워요</h2>
-<p>각자 한 가지씩<small>요즘 응원이나 기도가 필요한 일은?</small></p>
-<p>오른쪽 사람에게 응원 한마디<small>원하면 기도로. 패스도 괜찮아요.</small></p>
-<p>오늘 이 자리의 온도를,<br>집에 가는 길까지 들고 가요.</p>
-<p class="lic">나눔 · 판매 금지 · CC BY-NC-SA 4.0</p></div>`;
+const COVER=()=>`<div class="face cover"><div class="logo" style="font-size:min(15cqw,${(88/L.logo.length).toFixed(2)}cqw)">${L.logo}</div><p class="t">${esc(T.sub)}</p><p class="s">${esc(L.tag)}</p>${L.series?`<p class="ser">${esc(L.series)}</p>`:''}<p class="lic">${esc(L.lic)}</p></div>`;
+const CLOSE=`<div class="face closing"><h2>${esc(L.cH)}</h2>
+<p>${esc(L.c1[0])}<small>${esc(L.c1[1])}</small></p>
+<p>${esc(L.c2[0])}<small>${esc(L.c2[1])}</small></p>
+<p>${L.c3}</p>
+<p class="lic">${esc(L.lic)}</p></div>`;
 const dots=()=>`<div class="dots">${Array.from({length:S.people},(_,i)=>`<i class="${i<S.turn?'on':''}"></i>`).join('')}</div>`;
 
 function setTheme(){
@@ -364,19 +310,19 @@ function setTheme(){
   document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--bg');
 }
 function render(anim){
-  setTheme();slot.classList.toggle('lit',!!S.cur);
+  setTheme();$('temps').innerHTML=['5','20','36'].map(k=>`<button data-go="${k}">${T[k].l}</button>`).join('');slot.classList.toggle('lit',!!S.cur);
   if(S.screen==='cover'){
-    slot.innerHTML=`<div class="card ${anim?'in':''}" id="cov">${COVER}</div>`;
-    ctl.innerHTML=`<p class="ask">몇 명이서 해요?</p><div class="nums">${[2,3,4,5,6,7,8].map(n=>`<button data-n="${n}" aria-label="${n}명">${n}</button>`).join('')}</div>`;
+    slot.innerHTML=`<div class="card ${anim?'in':''}" id="cov">${COVER()}</div>`;
+    ctl.innerHTML=`<p class="ask">${esc(L.ask)}</p><div class="nums">${[2,3,4,5,6,7,8].map(n=>`<button data-n="${n}" aria-label="${L.ppl.replace('{n}',n)}">${n}</button>`).join('')}</div>`;
   }else if(S.screen==='end'){
     slot.innerHTML=`<div class="card ${anim?'in':''}">${CLOSE}</div>`;
-    ctl.innerHTML=`<div class="row"><button class="btn soft" data-a="reset">처음으로</button><button class="btn" data-a="more">한 장 더</button></div>`;
+    ctl.innerHTML=`<div class="row"><button class="btn soft" data-a="reset">${esc(L.home)}</button><button class="btn" data-a="more">${esc(L.more)}</button></div>`;
   }else renderPlay(anim);
   save();
 }
 function renderPlay(anim){
   const t=S.t,d=S.decks[t];let h='';
-  if(!d.length&&!S.cur){h=`<div class="lap"><p>${T[t].l} 카드를 다 뽑았어요</p></div>`}
+  if(!d.length&&!S.cur){h=`<div class="lap"><p>${esc(L.empty.replace('{l}',T[t].l))}</p></div>`}
   else{
     const n=Math.min(d.length,3);
     h=`<div class="deck${anim==='drop'?' dropin':''}">${Array.from({length:n},(_,i)=>`<div class="card${anim==='drop'?' drop':''}" style="${anim==='drop'?`animation-delay:${i*.12}s`:''}">${backHTML(t)}</div>`).join('')}</div>`;
@@ -384,15 +330,15 @@ function renderPlay(anim){
   }
   slot.innerHTML=h;
   if(S.cur){
-    ctl.innerHTML=`${dots()}<div class="row"><button class="btn soft" data-a="swap" ${S.swapped||!d.length?'disabled':''}>다른 카드</button><button class="btn" data-a="done">다음 사람</button></div>`;
+    ctl.innerHTML=`${dots()}<div class="row"><button class="btn soft" data-a="swap" ${S.swapped||!d.length?'disabled':''}>${esc(L.swap)}</button><button class="btn" data-a="done">${esc(L.next)}</button></div>`;
     const cur=$('cur');
     if(anim==='draw'&&!RM){cur.classList.remove('up');void cur.offsetWidth;cur.classList.add('draw');cur.addEventListener('animationend',()=>{cur.classList.remove('draw');cur.classList.add('up')},{once:true})}
     bindSwipe(cur);
     const w=$('write');if(w)w.addEventListener('input',()=>{S.note=w.value;save()});
   }else if(!d.length){
-    ctl.innerHTML=`<div class="row"><button class="btn" data-a="next">${T[t].next==='end'?'마무리로':T[T[t].next].l+'로'}</button></div>`;
+    ctl.innerHTML=`<div class="row"><button class="btn" data-a="next">${esc(T[t].next==='end'?L.toEnd:L.toNext.replace('{l}',T[T[t].next].l))}</button></div>`;
   }else{
-    ctl.innerHTML=`${dots()}<div class="row"><button class="btn" data-a="draw">뽑기</button></div>`;
+    ctl.innerHTML=`${dots()}<div class="row"><button class="btn" data-a="draw">${esc(L.draw)}</button></div>`;
   }
 }
 
@@ -404,8 +350,8 @@ function rise(){
   S.screen='lap';save();
   tempEl.classList.add('hide');
   slot.classList.remove('lit');
-  slot.innerHTML=`<div class="lap"><div class="big" id="big">${T[from].l}</div><p id="lapmsg">한 바퀴 돌았어요</p></div>`;
-  ctl.innerHTML=`<div class="row"><button class="btn soft" data-a="again">한 바퀴 더</button><button class="btn" data-a="up">${T[nx].l}로 올리기</button></div>`;
+  slot.innerHTML=`<div class="lap"><div class="big" id="big">${T[from].l}</div><p id="lapmsg">${esc(L.lap)}</p></div>`;
+  ctl.innerHTML=`<div class="row"><button class="btn soft" data-a="again">${esc(L.again)}</button><button class="btn" data-a="up">${esc(L.up.replace('{l}',T[nx].l))}</button></div>`;
 }
 function warmUp(){
   const from=S.t,nx=T[from].next,a=T[from].v,b=T[nx].v,big=$('big');
@@ -413,9 +359,9 @@ function warmUp(){
   S.t=nx;document.body.dataset.t=nx;chime(true);buzz([8,40,8]);
   const t0=performance.now(),dur=RM?1:1600;
   const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3),v=a+(b-a)*e;
-    big.textContent=(nx==='36'?v.toFixed(1):Math.round(v))+'°';
+    big.textContent=(Number.isInteger(b)?String(Math.round(v)):v.toFixed(1)).replace('.',L.dec)+T.u;
     if(k<1)requestAnimationFrame(step);else{
-      $('lapmsg').textContent=nx==='36'?'이제부터는 뽑은 사람만 답해요':'조금 더 따뜻하게';
+      $('lapmsg').textContent=nx==='36'?L.only:L.warmer;
       setTimeout(()=>{S.screen='play';render('drop')},RM?300:1300);
     }};
   requestAnimationFrame(step);
@@ -465,13 +411,14 @@ function bindSwipe(el){
 const sheet=$('sheet');
 $('menuBtn').addEventListener('click',()=>sheet.classList.add('on'));
 sheet.addEventListener('click',e=>{
-  const b=e.target.closest('[data-m],[data-go]');if(!b&&e.target!==sheet)return;
+  if(e.target.closest('a'))return;const b=e.target.closest('[data-m],[data-go]');if(!b&&e.target!==sheet)return;
   sheet.classList.remove('on');if(!b)return;
   if(b.dataset.go){if(S.cur)S.decks[S.t].unshift(S.cur);S.screen='play';S.t=b.dataset.go;S.cur=null;S.turn=0;render('drop');return}
   const m=b.dataset.m;
   if(m==='flip')$('table').classList.toggle('flip');
   else if(m==='end'){if(S.cur)S.decks[S.t].unshift(S.cur);S.cur=null;S.screen='end';render(true)}
   else if(m==='reset'){S=fresh();render(true)}
+  else if(m==='unit'){F=!F;try{localStorage.setItem('ondo-unit',F?'F':'C')}catch(e){}setT();render(S.screen==='play'?undefined:true)}
 });
 document.addEventListener('keydown',e=>{
   if(e.target.closest&&e.target.closest('textarea'))return;
